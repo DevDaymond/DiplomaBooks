@@ -14,6 +14,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use App\Notifications\NewBookPublishedNotification;
+use Illuminate\Support\Facades\Notification;
+
 use RuntimeException;
 use Throwable;
 
@@ -154,7 +157,9 @@ class BookManagementController extends Controller
             throw $exception;
         }
 
+        $this->notifyMatchingUsers($book);
         return redirect()->route('admin.books.edit', $book)->with('success', 'বই সফলভাবে যোগ হয়েছে।');
+
     }
 
     public function edit(Book $book): View
@@ -169,6 +174,8 @@ class BookManagementController extends Controller
 
     public function update(Request $request, Book $book): RedirectResponse
     {
+        $wasPublished = $book->is_published;
+        
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'subject_code' => ['required', 'string', 'max:30'],
@@ -258,6 +265,11 @@ class BookManagementController extends Controller
                 ]);
             }
         }
+        
+        if (! $wasPublished && $book->fresh()?->is_published) {
+            $this->notifyMatchingUsers($book->fresh());
+        }
+
 
         return back()->with('success', 'বইয়ের তথ্য আপডেট হয়েছে।');
     }
@@ -499,4 +511,28 @@ class BookManagementController extends Controller
 
         return back()->with('success', 'বই মুছে ফেলা হয়েছে।');
     }
+    
+    
+    
+    
+    private function notifyMatchingUsers(Book $book): void
+    {
+        if (! $book->is_published) {
+            return;
+        }
+    
+        DB::afterCommit(function () use ($book): void {
+            $book->loadMissing('department');
+    
+            User::query()
+                ->select(['id', 'department_id', 'semester'])
+                ->where('department_id', $book->department_id)
+                ->where('semester', $book->semester)
+                ->whereDoesntHave('roles', fn ($q) => $q->whereIn('name', ['admin', 'super-admin']))
+                ->chunkById(200, function ($users) use ($book): void {
+                    Notification::send($users, new NewBookPublishedNotification($book));
+                });
+        });
+    }
+
 }

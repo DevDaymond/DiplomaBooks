@@ -18,6 +18,47 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/books/{book}/pages/{page}', [BookController::class, 'streamPage'])->name('books.stream.page');
     Route::view('/ai-exam', 'user.ai-exam')->name('ai.exam');
 });
+Route::middleware('auth')->prefix('notifications')->name('notifications.')->group(function () {
+
+    Route::get('/', function () {
+        $notifications = auth()->user()
+            ->notifications()
+            ->latest()
+            ->paginate(15);
+
+        return view('notifications.index', compact('notifications'));
+    })->name('index');
+
+    Route::patch('/{id}/read', function ($id) {
+        $notification = auth()->user()
+            ->notifications()
+            ->where('id', $id)
+            ->firstOrFail();
+
+        $notification->markAsRead();
+
+        return back()->with('success', 'নোটিফিকেশনটি পড়া হয়েছে।');
+    })->name('read');
+
+    Route::post('/read-all', function () {
+        auth()->user()->unreadNotifications->markAsRead();
+
+        return back()->with('success', 'সব নোটিফিকেশন পড়া হয়েছে।');
+    })->name('read-all');
+
+    Route::delete('/{id}', function ($id) {
+        auth()->user()
+            ->notifications()
+            ->where('id', $id)
+            ->firstOrFail()
+            ->delete();
+
+        return back()->with('success', 'নোটিফিকেশন মুছে ফেলা হয়েছে।');
+    })->name('destroy');
+
+});
+
+
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin|super-admin'])->group(function () {
     Route::get('/dashboard', [BookManagementController::class, 'index'])->name('dashboard');

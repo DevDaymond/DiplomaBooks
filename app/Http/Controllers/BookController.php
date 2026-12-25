@@ -21,6 +21,8 @@ class BookController extends Controller
             'semester' => ['nullable', 'integer', 'between:1,8'],
             'q' => ['nullable', 'string', 'max:100'],
         ]);
+        $search = isset($validated['q']) ? trim($validated['q']) : null;
+        
 
         $publisher = $validated['publisher'] ?? null;
         $books = BookGroup::query()

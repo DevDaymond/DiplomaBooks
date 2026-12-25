@@ -182,6 +182,10 @@
                         <a href="#profile-photo" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700"><i class="fa-regular fa-image w-5 text-center"></i>প্রোফাইল ছবি</a>
                         <a href="#personal-settings" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700"><i class="fa-regular fa-id-card w-5 text-center"></i>ব্যক্তিগত তথ্য</a>
                         <a href="#password-settings" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700"><i class="fa-solid fa-lock w-5 text-center"></i>নিরাপত্তা</a>
+                        <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-300" aria-label="লগআউট"><i class="fa-solid fa-arrow-right-from-bracket"></i> লগআউট</button>
+                    </form>
                         <a href="#delete-account" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-rose-600 transition hover:bg-rose-50"><i class="fa-solid fa-trash-can w-5 text-center"></i>অ্যাকাউন্ট মুছুন</a>
                     </nav>
                 </div>

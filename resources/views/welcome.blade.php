@@ -1,52 +1,5 @@
-<x-guest-layout>
+<x-app-layout>
     @section('title', 'DiplomaBooks BD - ডিপ্লোমা ইঞ্জিনিয়ারিং বই পোর্টাল')
-    <!-- Navbar -->
-    <header class="glass-nav sticky top-0 z-50 border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="{{ url('/') }}" class="flex items-center gap-2.5">
-                <div
-                    class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/20">
-                    <i class="fa-solid fa-book-open-reader text-lg"></i>
-                </div>
-                <div>
-                    <span class="text-xl font-bold text-slate-900 tracking-tight">Diploma<span
-                            class="text-indigo-600">Books</span></span>
-                    <span class="block text-[10px] font-medium text-slate-500 -mt-1">BTEB Online Library</span>
-                </div>
-            </a>
-
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                <a href="#publishers" class="hover:text-indigo-600 transition">প্রকাশনীসমূহ</a>
-                <a href="#books" class="hover:text-indigo-600 transition">সকল বই</a>
-                <a href="#ai-exam" class="hover:text-indigo-600 transition flex items-center gap-1.5">
-                    AI এক্সাম পোর্টাল <span
-                        class="px-2 py-0.5 text-[10px] bg-amber-100 text-amber-700 rounded-full font-semibold">Soon</span>
-                </a>
-            </nav>
-
-            <div class="flex items-center gap-3">
-                @auth
-                    <a href="{{ route('user.dashboard') }}"
-                        class="text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl transition shadow-sm">
-                        ড্যাশবোর্ড
-                    </a>
-                @else
-                    <a href="{{ route('login') }}"
-                        class="text-sm font-semibold text-slate-700 hover:text-indigo-600 px-3 py-2 transition">লগইন</a>
-                    <a href="{{ route('register') }}"
-                        class="text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl transition shadow-sm">
-                        রেজিস্ট্রেশন
-                    </a>
-                @endauth
-                @hasanyrole('admin|super-admin')
-                    <a href="{{ route('admin.dashboard') }}"
-                        class="text-sm font-semibold bg-slate-900 hover:bg-indigo-600 text-white px-4 py-2 rounded-xl transition shadow-sm">
-                        অ্যাডমিন প্যানেল
-                    </a>
-                @endhasanyrole
-            </div>
-        </div>
-    </header>
 
     <!-- Hero Section -->
     <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 pt-16 pb-24">
@@ -67,18 +20,19 @@
 
             <!-- Search Box -->
             <div class="mt-10 max-w-2xl mx-auto">
-                <form action="#" method="GET"
+                <form action="{{ route('user.dashboard') }}" method="GET"
                     class="flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200">
                     <div class="flex-1 flex items-center px-3">
                         <i class="fa-solid fa-magnifying-glass text-slate-400 mr-3"></i>
-                        <input type="text" placeholder="বইয়ের নাম বা বিষয় কোড লিখুন (যেমন: 28562)..."
-                            class="w-full py-2.5 text-sm outline-none bg-transparent">
+                        <input type="search" name="q" value="{{ request('q') }}"
+                            placeholder="বইয়ের নাম বা বিষয় কোড লিখুন (যেমন: 28562)..."
+                            class="w-full py-2.5 text-sm outline-none border-none bg-transparent">
                     </div>
-                    <select
+                    <select name="publisher"
                         class="px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none text-slate-700 font-medium">
                         <option value="">সকল প্রকাশনী</option>
-                        <option value="haq">হক পাবলিকেশন্স</option>
-                        <option value="technical">টেকনিক্যাল প্রকাশনী</option>
+                        <option value="haq" @selected(request('publisher') === 'haq')>হক পাবলিকেশন্স</option>
+                        <option value="technical" @selected(request('publisher') === 'technical')>টেকনিক্যাল প্রকাশনী</option>
                     </select>
                     <button type="submit"
                         class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition shadow-md shadow-indigo-600/20">
@@ -86,6 +40,7 @@
                     </button>
                 </form>
             </div>
+
 
             <!-- Quick Stats -->
             <div class="mt-12 flex flex-wrap justify-center gap-8 sm:gap-14 text-slate-700">
@@ -116,7 +71,7 @@
 
             <div class="grid md:grid-cols-2 gap-6">
                 <!-- Haq Publication Card -->
-                <a href="{{ url('/user/dashboard?publisher=haq') }}"
+                <a href="{{ route('user.dashboard', ['publisher' => 'haq']) }}"
                     class="group p-8 rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/70 hover:border-emerald-400 transition flex items-start justify-between">
                     <div>
                         <span class="px-3 py-1 bg-emerald-600 text-white text-xs font-semibold rounded-full">Haq
@@ -137,7 +92,7 @@
                 </a>
 
                 <!-- Technical Publication Card -->
-                <a href="{{ url('/user/dashboard?publisher=technical') }}"
+                <a href="{{ route('user.dashboard', ['publisher' => 'technical']) }}"
                     class="group p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200/70 hover:border-blue-400 transition flex items-start justify-between">
                     <div>
                         <span class="px-3 py-1 bg-blue-600 text-white text-xs font-semibold rounded-full">Technical
@@ -153,7 +108,7 @@
                     </div>
                     <div
                         class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blue-600 text-2xl shrink-0">
-                        <i class="fa-solid fa-books"></i>
+                        <i class="fa-solid fa-book"></i>
                     </div>
                 </a>
             </div>
@@ -199,4 +154,4 @@
             </div>
         </div>
     </section>
-</x-guest-layout>
+</x-app-layout>

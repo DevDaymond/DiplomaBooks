@@ -1,4 +1,4 @@
-<x-app-llayout>
+<x-app-layout>
     @section('title', 'AI এক্সাম পোর্টাল - DiplomaBooks BD')
 
     <div x-data="{ step: 'setup', selectedAnswer: null }" class="min-h-screen bg-slate-50 flex flex-col">
