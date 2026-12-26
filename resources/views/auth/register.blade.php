@@ -16,18 +16,18 @@
             <form action="{{ route('register') }}" method="POST" class="px-8 pb-8 space-y-3.5">
                 @csrf
                 <div>
-                    <label for="name" class="block text-xs font-semibold text-slate-700 mb-1">আপনার নাম</label>
+                    <label for="name" class="block text-xs font-semibold text-slate-700 mb-1">আপনার নাম <span class="text-red-500">*</span></label>
                     <input id="name" type="text" name="name" required placeholder="পূর্ণ নাম লিখুন" class="w-full px-4 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-indigo-500">
                     <x-input-error :messages="$errors->get('name')" class="mt-2" />
                 </div>
                 <div>
-                    <label for="email" class="block text-xs font-semibold text-slate-700 mb-1">ইমেইল</label>
+                    <label for="email" class="block text-xs font-semibold text-slate-700 mb-1">ইমেইল <span class="text-red-500">*</span></label>
                     <input id="email" type="email" name="email" required placeholder="example@gmail.com" class="w-full px-4 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-indigo-500">
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label for="department" class="block text-xs font-semibold text-slate-700 mb-1">টেকনোলজি</label>
+                        <label for="department" class="block text-xs font-semibold text-slate-700 mb-1">টেকনোলজি <span class="text-red-500">*</span></label>
                         <select id="department" name="department" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none">
                             @forelse ($departments as $department)
                                 <option value="{{ $department->code }}" @selected(old('department') === $department->code)>
@@ -55,12 +55,12 @@
                     </div>
                 </div>
                 <div>
-                    <label for="password" class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড</label>
+                    <label for="password" class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড <span class="text-red-500">*</span></label>
                     <input id="password" type="password" name="password" required placeholder="কমপক্ষে ৮ অক্ষর" class="w-full px-4 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-indigo-500">
                     <x-input-error :messages="$errors->get('password')" class="mt-2" />
                 </div>
                 <div>
-                    <label for="password_confirmation" class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড নিশ্চিতকরণ</label>
+                    <label for="password_confirmation" class="block text-xs font-semibold text-slate-700 mb-1">পাসওয়ার্ড নিশ্চিতকরণ <span class="text-red-500">*</span></label>
                     <input id="password_confirmation" type="password" name="password_confirmation" required placeholder="কমপক্ষে ৮ অক্ষর" class="w-full px-4 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-indigo-500">
                     <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
                 </div>
@@ -68,6 +68,8 @@
                     রেজিস্ট্রেশন সম্পন্ন করুন
                 </button>
             </form>
+            <p class="text-center text-xs text-slate-500 px-8 mb-4">
+                ইতিমধ্যেই রেজিস্ট্রেশন করেছেন? <a href="{{ route('login') }}" class="text-indigo-600 font-semibold hover:underline">লগইন করুন</a>
         </div>
     </div>
 </x-guest-layout>

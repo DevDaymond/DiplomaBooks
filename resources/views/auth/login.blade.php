@@ -38,6 +38,9 @@
                     লগইন করুন
                 </button>
             </form>
+            <p class="text-center text-xs text-slate-500 px-8 mb-4">
+                নতুন ব্যবহারকারী? <a href="{{ route('register') }}" class="text-indigo-600 font-semibold hover:underline">রেজিস্ট্রেশন করুন</a>
+            </p>
         </div>
     </div>
 </x-guest-layout>

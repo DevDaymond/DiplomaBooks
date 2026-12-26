@@ -47,13 +47,13 @@
 
             <div class="mb-5 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                 <nav class="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1" aria-label="প্রকাশনী ফিল্টার">
-                    <a href="{{ route('user.dashboard', array_filter(['q' => request('q'), 'semester' => request('semester')])) }}" @class(['shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition', 'bg-slate-900 text-white' => ! request('publisher'), 'bg-slate-100 text-slate-600 hover:bg-slate-200' => request('publisher')])>সব বই</a>
-                    <a href="{{ route('user.dashboard', array_filter(['publisher' => 'haq', 'q' => request('q'), 'semester' => request('semester')])) }}" @class(['shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition', 'bg-emerald-600 text-white' => request('publisher') === 'haq', 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' => request('publisher') !== 'haq'])>হক পাবলিকেশন্স</a>
-                    <a href="{{ route('user.dashboard', array_filter(['publisher' => 'technical', 'q' => request('q'), 'semester' => request('semester')])) }}" @class(['shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition', 'bg-blue-600 text-white' => request('publisher') === 'technical', 'bg-blue-50 text-blue-700 hover:bg-blue-100' => request('publisher') !== 'technical'])>টেকনিক্যাল</a>
-                    <a href="{{ route('user.dashboard', array_filter(['publisher' => 'others', 'q' => request('q'), 'semester' => request('semester')])) }}" @class(['shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition', 'bg-violet-600 text-white' => request('publisher') === 'others', 'bg-violet-50 text-violet-700 hover:bg-violet-100' => request('publisher') !== 'others'])>অন্যান্য</a>
+                    <a href="{{ route('books.list', array_filter(['q' => request('q'), 'semester' => request('semester')])) }}" @class(['shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition', 'bg-slate-900 text-white' => ! request('publisher'), 'bg-slate-100 text-slate-600 hover:bg-slate-200' => request('publisher')])>সব বই</a>
+                    <a href="{{ route('books.list', array_filter(['publisher' => 'haq', 'q' => request('q'), 'semester' => request('semester')])) }}" @class(['shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition', 'bg-emerald-600 text-white' => request('publisher') === 'haq', 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' => request('publisher') !== 'haq'])>হক পাবলিকেশন্স</a>
+                    <a href="{{ route('books.list', array_filter(['publisher' => 'technical', 'q' => request('q'), 'semester' => request('semester')])) }}" @class(['shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition', 'bg-blue-600 text-white' => request('publisher') === 'technical', 'bg-blue-50 text-blue-700 hover:bg-blue-100' => request('publisher') !== 'technical'])>টেকনিক্যাল</a>
+                    <a href="{{ route('books.list', array_filter(['publisher' => 'others', 'q' => request('q'), 'semester' => request('semester')])) }}" @class(['shrink-0 rounded-xl px-4 py-2 text-sm font-semibold transition', 'bg-violet-600 text-white' => request('publisher') === 'others', 'bg-violet-50 text-violet-700 hover:bg-violet-100' => request('publisher') !== 'others'])>অন্যান্য</a>
                 </nav>
 
-                <form method="GET" action="{{ route('user.dashboard') }}" class="grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-[minmax(0,1fr)_13rem_auto]">
+                <form method="GET" action="{{ route('books.list') }}" class="grid gap-3 border-t border-slate-100 pt-4 sm:grid-cols-[minmax(0,1fr)_13rem_auto]">
                     @if (request('publisher'))<input type="hidden" name="publisher" value="{{ request('publisher') }}">@endif
                     <label class="relative">
                         <span class="sr-only">বই বা কোড খুঁজুন</span>
@@ -78,7 +78,7 @@
                     <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-xl text-indigo-500"><i class="fa-solid fa-book-open"></i></span>
                     <h3 class="mt-4 font-bold text-slate-900">এই খোঁজে কোনো বই পাওয়া যায়নি</h3>
                     <p class="mt-1 text-sm text-slate-500">ফিল্টার পরিবর্তন করুন অথবা পরে আবার দেখুন।</p>
-                    <a href="{{ route('user.dashboard') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700">সব বই দেখুন <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('books.list') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-indigo-600 hover:text-indigo-700">সব বই দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             @else
                 <div class="mb-4 flex items-center justify-between text-xs text-slate-500"><span>{{ number_format($books->total()) }}টি বই পাওয়া গেছে</span><span>পাতা {{ $books->currentPage() }} / {{ max(1, $books->lastPage()) }}</span></div>

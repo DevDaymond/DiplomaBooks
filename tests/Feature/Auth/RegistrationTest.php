@@ -42,7 +42,7 @@ test('new users can register', function () {
 
     $this->assertAuthenticated();
     expect(User::where('email', 'test@example.com')->firstOrFail()->hasRole('user'))->toBeTrue();
-    $response->assertRedirect(route('user.dashboard', absolute: false));
+    $response->assertRedirect(route('books.list', absolute: false));
 });
 
 test('new users can register with their department and semester', function () {
@@ -60,7 +60,7 @@ test('new users can register with their department and semester', function () {
         'password_confirmation' => 'password',
     ]);
 
-    $response->assertRedirect(route('user.dashboard', absolute: false));
+    $response->assertRedirect(route('books.list', absolute: false));
     $user = User::where('email', 'student@example.com')->firstOrFail();
     expect($user->department_id)->toBe($department->id);
     expect($user->semester)->toBe(6);

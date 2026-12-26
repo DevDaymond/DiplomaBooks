@@ -12,7 +12,7 @@
                     <h1 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">প্রোফাইল ও সেটিংস</h1>
                     <p class="mt-2 max-w-xl text-sm leading-relaxed text-indigo-100 sm:text-base">আপনার পরিচিতি, প্রোফাইল ছবি, পড়াশোনার তথ্য ও নিরাপত্তা এক জায়গা থেকে পরিচালনা করুন।</p>
                 </div>
-                <a href="{{ route('user.dashboard') }}" class="inline-flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
+                <a href="{{ route('books.list') }}" class="inline-flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
                     <i class="fa-solid fa-arrow-left"></i> লাইব্রেরিতে ফিরুন
                 </a>
             </div>
@@ -193,7 +193,7 @@
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"><i class="fa-solid fa-book-open-reader"></i></span>
                     <h3 class="mt-4 font-bold">পড়াশোনা চালিয়ে যান</h3>
                     <p class="mt-1 text-sm leading-relaxed text-indigo-100">আপনার বিভাগের বইগুলো লাইব্রেরি থেকে খুঁজে নিন।</p>
-                    <a href="{{ route('user.dashboard') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-indigo-100">লাইব্রেরি খুলুন <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="{{ route('books.list') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-indigo-100">লাইব্রেরি খুলুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
             </aside>
         </div>

@@ -11,13 +11,16 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', [BookController::class, 'index'])->name('user.dashboard');
+    Route::get('/books', [BookController::class, 'books'])->name('books.list');
+    Route::get('/mybooks', [BookController::class, 'myBooks'])->name('books.myBooks');
+
     Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
     Route::get('/books/{book}/chapters/{chapter}/stream-pdf', [BookController::class, 'streamChapterPdf'])->name('books.chapters.pdf');
     Route::get('/books/{book}/stream-pdf', [BookController::class, 'streamPdf'])->name('books.stream.pdf');
     Route::get('/books/{book}/pages/{page}', [BookController::class, 'streamPage'])->name('books.stream.page');
     Route::view('/ai-exam', 'user.ai-exam')->name('ai.exam');
 });
+
 Route::middleware('auth')->prefix('notifications')->name('notifications.')->group(function () {
 
     Route::get('/', function () {

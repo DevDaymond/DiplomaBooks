@@ -34,7 +34,7 @@ it('lists real published books and filters by publisher semester and search text
         'is_published' => false,
     ]);
 
-    $response = $this->actingAs($user)->get(route('user.dashboard', [
+    $response = $this->actingAs($user)->get(route('books.list', [
         'publisher' => 'haq',
         'semester' => 6,
         'q' => 'Networking',
@@ -117,7 +117,7 @@ it('does not expose unpublished books in the catalog or reader', function () {
         'is_published' => false,
     ]);
 
-    $catalogResponse = $this->actingAs($user)->get(route('user.dashboard'));
+    $catalogResponse = $this->actingAs($user)->get(route('books.list'));
 
     $catalogResponse->assertOk();
     $catalogResponse->assertDontSee('Private Draft Book');

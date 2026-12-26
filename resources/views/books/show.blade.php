@@ -14,7 +14,7 @@
         <header class="z-30 shrink-0 border-b border-white/10 bg-slate-950/95 px-3 py-2 backdrop-blur sm:px-5">
             <div class="flex min-h-12 items-center justify-between gap-3">
                 <div class="flex min-w-0 items-center gap-3">
-                    <a href="{{ route('user.dashboard') }}"
+                    <a href="{{ route('books.list') }}"
                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-slate-200 transition hover:bg-white/15"
                        aria-label="লাইব্রেরিতে ফিরুন">
                         <i class="fa-solid fa-arrow-left"></i>

@@ -20,7 +20,7 @@
 
             <!-- Search Box -->
             <div class="mt-10 max-w-2xl mx-auto">
-                <form action="{{ route('user.dashboard') }}" method="GET"
+                <form action="{{ route('books.list') }}" method="GET"
                     class="flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-200">
                     <div class="flex-1 flex items-center px-3">
                         <i class="fa-solid fa-magnifying-glass text-slate-400 mr-3"></i>
@@ -71,7 +71,7 @@
 
             <div class="grid md:grid-cols-2 gap-6">
                 <!-- Haq Publication Card -->
-                <a href="{{ route('user.dashboard', ['publisher' => 'haq']) }}"
+                <a href="{{ route('books.list', ['publisher' => 'haq']) }}"
                     class="group p-8 rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/70 hover:border-emerald-400 transition flex items-start justify-between">
                     <div>
                         <span class="px-3 py-1 bg-emerald-600 text-white text-xs font-semibold rounded-full">Haq
@@ -92,7 +92,7 @@
                 </a>
 
                 <!-- Technical Publication Card -->
-                <a href="{{ route('user.dashboard', ['publisher' => 'technical']) }}"
+                <a href="{{ route('books.list', ['publisher' => 'technical']) }}"
                     class="group p-8 rounded-3xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200/70 hover:border-blue-400 transition flex items-start justify-between">
                     <div>
                         <span class="px-3 py-1 bg-blue-600 text-white text-xs font-semibold rounded-full">Technical

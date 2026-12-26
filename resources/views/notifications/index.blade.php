@@ -7,7 +7,7 @@
     <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
             <div class="mb-2 flex items-center gap-2 text-sm text-slate-500">
-                <a href="{{ route('user.dashboard') }}" class="hover:text-indigo-600">
+                <a href="{{ route('books.list') }}" class="hover:text-indigo-600">
                     লাইব্রেরি
                 </a>
                 <i class="fa-solid fa-chevron-right text-xs"></i>
@@ -184,7 +184,7 @@
                     এখানে দেখতে পাবেন।
                 </p>
 
-                <a href="{{ route('user.dashboard') }}"
+                <a href="{{ route('books.list') }}"
                     class="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700">
                     <i class="fa-solid fa-book-open"></i>
                     লাইব্রেরিতে ফিরে যান

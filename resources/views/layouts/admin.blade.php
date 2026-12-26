@@ -58,7 +58,7 @@
             </div>
 
             <div class="mt-auto space-y-1 border-t border-white/10 p-4">
-                <a href="{{ route('user.dashboard') }}" class="flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white">
+                <a href="{{ route('books.list') }}" class="flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white">
                     <i class="fa-solid fa-arrow-up-right-from-square w-5 text-center"></i>লাইব্রেরি দেখুন
                 </a>
                 <a href="{{ url('/') }}" class="flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white">
@@ -120,7 +120,7 @@
                 <a href="{{ route('admin.dashboard') }}" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-semibold {{ request()->routeIs('admin.dashboard') ? 'text-indigo-700' : 'text-slate-500' }}"><i class="fa-solid fa-chart-pie text-base"></i><span>হোম</span></a>
                 <a href="{{ route('admin.books.index') }}" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-semibold {{ request()->routeIs('admin.books.*') ? 'text-indigo-700' : 'text-slate-500' }}"><i class="fa-solid fa-book text-base"></i><span>বই</span></a>
                 <a href="{{ route('admin.users.index') }}" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-semibold {{ request()->routeIs('admin.users.*') ? 'text-indigo-700' : 'text-slate-500' }}"><i class="fa-solid fa-users text-base"></i><span>ইউজার</span></a>
-                <a href="{{ route('user.dashboard') }}" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-500"><i class="fa-solid fa-arrow-up-right-from-square text-base"></i><span>লাইব্রেরি</span></a>
+                <a href="{{ route('books.list') }}" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-500"><i class="fa-solid fa-arrow-up-right-from-square text-base"></i><span>লাইব্রেরি</span></a>
             </div>
         </nav>
     </div>

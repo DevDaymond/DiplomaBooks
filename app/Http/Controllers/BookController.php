@@ -6,7 +6,10 @@ use App\Models\Book;
 use App\Models\BookChapter;
 use App\Models\BookGroup;
 use App\Models\BookPage;
+use App\Models\Department;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -14,45 +17,68 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class BookController extends Controller
 {
-    public function index(Request $request): View
+    public function books(Request $request): View
     {
         $validated = $request->validate([
             'publisher' => ['nullable', Rule::in(['haq', 'technical', 'others'])],
+            'department' => ['nullable', 'integer', 'exists:departments,id'],
             'semester' => ['nullable', 'integer', 'between:1,8'],
             'q' => ['nullable', 'string', 'max:100'],
         ]);
-        $search = isset($validated['q']) ? trim($validated['q']) : null;
-        
 
+        $search = isset($validated['q']) ? trim($validated['q']) : null;
+        $search = $search !== '' ? $search : null;
         $publisher = $validated['publisher'] ?? null;
+
+        /** @var \Closure(Builder|Relation): void $editionFilter */
+        $editionFilter = static function ($query) use ($publisher): void {
+            $query->where('is_published', true)
+                ->when($publisher, fn ($editionQuery) => $editionQuery->where('publisher', $publisher));
+        };
+
+        $departments = Department::query()->orderBy('name')->get();
+
         $books = BookGroup::query()
-            ->whereHas('editions', function ($query) use ($publisher) {
-                $query->where('is_published', true)
-                    ->when($publisher, fn ($editionQuery) => $editionQuery->where('publisher', $publisher));
-            })
-            ->with('department')
-            ->with(['editions' => function ($query) use ($publisher) {
-                $query->where('is_published', true)
-                    ->when($publisher, fn ($editionQuery) => $editionQuery->where('publisher', $publisher))
-                    ->withCount('chapters');
-            }])
-            ->when($validated['semester'] ?? null, fn ($query, $semester) => $query->where('semester', $semester))
-            ->when($validated['q'] ?? null, function ($query, $search) {
-                $query->where(function ($bookQuery) use ($search) {
-                    $bookQuery->where('title', 'like', "%{$search}%")
-                        ->orWhere('subject_code', 'like', "%{$search}%");
+            ->whereHas('editions', $editionFilter)
+            ->with([
+                'department',
+                'editions' => static function ($query) use ($editionFilter): void {
+                    $editionFilter($query);
+                    $query->withCount('chapters');
+                },
+            ])
+            ->when($validated['department'] ?? null, fn (Builder $query, $departmentId) => $query->where('department_id', $departmentId))
+            ->when($validated['semester'] ?? null, fn (Builder $query, $semester) => $query->where('semester', $semester))
+            ->when($search, function (Builder $query, string $term) {
+                $escaped = DB::getPdo()
+                    ? addcslashes($term, '%_\\')
+                    : str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term);
+
+                $query->where(function (Builder $bookQuery) use ($escaped) {
+                    $bookQuery->where('title', 'like', "%{$escaped}%")
+                        ->orWhere('subject_code', 'like', "%{$escaped}%");
                 });
             })
             ->latest('updated_at')
             ->paginate(12)
             ->withQueryString();
 
-        $stats = [
-            'total' => BookGroup::query()->whereHas('editions', fn ($query) => $query->where('is_published', true))->count(),
-            'publishers' => Book::query()->where('is_published', true)->distinct('publisher')->count('publisher'),
-        ];
+        return view('user.books.list', compact('books', 'departments'));
+    }
 
-        return view('user.dashboard', compact('books', 'stats'));
+    public function myBooks(Request $request): View
+    {
+        $user = $request->user();
+
+        $myBooks = BookGroup::query()
+            ->with('department')
+            ->when($user?->department_id, fn (Builder $query, int|string $departmentId) => $query->where('department_id', $departmentId))
+            ->when($user?->semester, fn (Builder $query, int|string $semester) => $query->where('semester', $semester))
+            ->latest('updated_at')
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('user.books.my', compact('myBooks'));
     }
 
     public function show(Book $book): View

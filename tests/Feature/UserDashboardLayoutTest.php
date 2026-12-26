@@ -5,7 +5,7 @@ use App\Models\User;
 it('renders the refreshed dashboard with mobile navigation for signed-in users', function () {
     $user = User::factory()->create(['name' => 'Ayesha Rahman']);
 
-    $response = $this->actingAs($user)->get(route('user.dashboard'));
+    $response = $this->actingAs($user)->get(route('books.list'));
 
     $response->assertOk();
     $response->assertSee('স্বাগতম, Ayesha Rahman');
